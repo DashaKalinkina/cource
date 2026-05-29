@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="admin-container">
+    <h1>👨‍💼 Админ-панель</h1>
+    
+    <!-- Блок добавления курса -->
+    <div class="admin-section">
+        <h2>➕ Добавить курс</h2>
+        <form method="POST" action="{{ url_for('admin.add_course') }}">
+            <div class="form-group">
+                <label>Название курса</label>
+                <input type="text" name="course_name" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea name="description" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Цена (₽)</label>
+                <input type="number" name="price" step="0.01" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Длительность</label>
+                <input type="text" name="duration" placeholder="например: 3 месяца" class="form-control">
+            </div>
+            <button type="submit" class="submit_btn">➕ Добавить курс</button>
+        </form>
+    </div>
+    
+    <!-- Блок всех заявок -->
+    <div class="admin-section">
+        <h2>📋 Все заявки</h2>
+        
+        {% if applications %}
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Пользователь</th>
+                        <th>Курс</th>
+                        <th>Дата подачи</th>
+                        <th>Дата начала</th>
+                        <th>Оплата</th>
+                        <th>Текущий статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr>
+                        <td>{{ app.number }}</td>
+                        <td>{{ app.user.username }} {{ app.user.surname }}</td>
+                        <td>{{ app.course.course_name }}</td>
+                        <td>{{ app.application_date.strftime('%d.%m.%Y') }}</td>
+                        <td>{{ app.start_date.strftime('%d.%m.%Y') }}</td>
+                        <td>{% if app.payment_method == 'cash' %}💰 Наличные{% else %}💳 Карта{% endif %}</td>
+                        <td>
+                            <span class="status-badge status-{{ app.status }}">
+                                {% if app.status == 'pending' %}⏳ На рассмотрении
+                                {% elif app.status == 'studying' %}📚 Идет обучение
+                                {% elif app.status == 'completed' %}🎓 Завершено
+                                {% elif app.status == 'rejected' %}❌ Отклонено
+                                {% else %}{{ app.status }}{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('admin.update_status', app_id=app.id) }}">
+                                <select name="status" class="status-select">
+                                    <option value="pending" {% if app.status == 'pending' %}selected{% endif %}>⏳ На рассмотрении</option>
+                                    <option value="studying" {% if app.status == 'studying' %}selected{% endif %}>📚 Идет обучение</option>
+                                    <option value="completed" {% if app.status == 'completed' %}selected{% endif %}>🎓 Завершено</option>
+                                    <option value="rejected" {% if app.status == 'rejected' %}selected{% endif %}>❌ Отклонено</option>
+                                </select>
+                                <button type="submit" class="btn-update">🔄 Обновить</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>📭 Нет заявок</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .admin-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .admin-section {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    
+    .admin-section h2 {
+        margin-bottom: 20px;
+        color: #333;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 10px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+    
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .admin-table th,
+    .admin-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    .admin-table th {
+        background: #f5f5f5;
+        font-weight: bold;
+    }
+    
+    .admin-table tr:hover {
+        background: #f9f9f9;
+    }
+    
+    .status-badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        display: inline-block;
+    }
+    
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-studying { background: #cfe2ff; color: #084298; }
+    .status-completed { background: #d4edda; color: #155724; }
+    .status-rejected { background: #f8d7da; color: #721c24; }
+    
+    .status-select {
+        padding: 5px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+    }
+    
+    .btn-update {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-left: 5px;
+    }
+    
+    .btn-update:hover {
+        background: #0056b3;
+    }
+    
+    .submit_btn {
+        background: #ff5733;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    
+    .submit_btn:hover {
+        background: #e04e2a;
+    }
+</style>
+{% endblock %}

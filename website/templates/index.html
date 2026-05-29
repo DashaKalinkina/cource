@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %} Home {% endblock %}
+
+
+{% block body %}
+
+
+<div class="hero_contant">
+    <div class="hero" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+  <div class="hero_left" style="width: 500px;">
+  <h2>
+    Онлайн курсы 
+  </h2>
+  <h3> Дополнительного образования </h3>
+   <div ><button class="submit_btn" ><a href="/login" style="font-size: 20px; color: aliceblue;">Записаться</a></button></div></div>
+
+   <div class="hero_right" style="width: 600px;" >
+    <img src="../static/img/image01.webp" alt="" style="width: 600px; ">
+   </div>
+</div>
+
+<div class="slider-container">
+    <div class="slider" id="slider">
+        <div class="slide"><img src="../static/img/image06.jpg"></div>
+        <div class="slide"><img src="../static/img/image07.jpg"></div>
+        <div class="slide"><img src="../static/img/image08.webp"></div>
+    </div>
+    <button class="prev" onclick="prevSlide()">❮</button>
+    <button class="next" onclick="nextSlide()">❯</button>
+</div>
+
+
+
+
+
+
+
+
+
+
+</div>
+
+<script>
+        let current = 0;
+    const slider = document.getElementById('slider');
+    const total = document.querySelectorAll('.slide').length;
+    
+    function updateSlider() {
+        slider.style.transform = `translateX(-${current * 100}%)`;
+    }
+    
+    function nextSlide() {
+        current = (current + 1) % total;
+        updateSlider();
+    }
+    
+    function prevSlide() {
+        current = (current - 1 + total) % total;
+        updateSlider();
+    }
+    setInterval(nextSlide, 3000);
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block tittle %} {% endblock %}
+
+{% block body %}
+
+  
+<h1 style="padding-left:350px">Регистрация</h1>
+<div class="sign_up">
+
+<form action="" method="post">
+
+{{ form.hidden_tag() }}
+<div class="form_sign_up">
+
+<div >{{ form.email.label }}{{ form.email }}</div>
+
+<div >{{ form.username.label }}{{ form.username }}</div>
+
+
+<div > {{ form.surname.label }} {{ form.surname }}</div>
+<div >{{ form.patronymic.label }} {{ form.patronymic }}</div>
+
+<div>{{ form.login.label }} {{ form.login }}</div>
+<div >{{ form.phone.label }} {{ form.phone (placeholder="+7-xxx-xx-xx") }}</div>
+
+<div >{{ form.password1.label }} {{ form.password1 }}</div>
+<div >{{ form.password2.label }} {{ form.password2 }}</div>
+
+
+
+
+
+
+</div>
+<div class="submit_form" style="padding-top: 20px;" >{{ form.submit(class="submit_btn") }}</div>
+</form>
+
+
+</div>
+
+
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block tittle %} {% endblock %}
+
+{% block body %}
+
+  
+<h1 style="padding-left: 530px;">Вход</h1>
+<div class="sign_up">
+
+<form action="" method="post">
+
+{{ form.hidden_tag() }}
+<div class="form_login">
+
+
+
+<div>{{ form.login.label }} {{ form.login }}</div>
+
+
+<div >{{ form.password.label }} {{ form.password }}</div>
+
+
+
+<div><p>Еще не зарегитрированы? <a href="/sign_up" style="color: rgb(255, 67, 20) ; font-size: 18px; ">Зарегистроваться</a> </p></div>
+
+
+
+</div>
+
+<div class="submit_form" >{{ form.submit(class="submit_btn") }}</div>
+</form>
+
+
+</div>
+
+
+
+
+
+
+
+{% endblock %}

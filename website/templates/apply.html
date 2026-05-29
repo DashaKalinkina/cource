@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="form-container">
+    <h2>Подача заявки на обучение</h2>
+    
+    <form method="POST" id="applicationForm">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            {{ form.course.label }}
+            {{ form.course(class="form-control", id="courseSelect") }}
+        </div>
+        
+        <div class="course-info" id="courseInfo" style="display: none; background: #f5f5f5; padding: 15px; border-radius: 10px; margin: 15px 0;">
+            <p><strong>💰 Цена курса:</strong> <span id="coursePrice"></span> ₽</p>
+            <p><strong>⏱ Длительность:</strong> <span id="courseDuration"></span></p>
+            <p><strong>📖 Описание:</strong> <span id="courseDescription"></span></p>
+        </div>
+        
+        <div class="form-group">
+            {{ form.start_date.label }}
+            {{ form.start_date(class="form-control", type="date") }}
+        </div>
+        
+        <div class="form-group">
+            {{ form.payment_method.label }}
+            {{ form.payment_method(class="form-control") }}
+        </div>
+        
+        <div class="form-group">
+            {{ form.comment.label }}
+            {{ form.comment(class="form-control", rows="3") }}
+        </div>
+        
+        {{ form.submit(class="submit_btn") }}
+    </form>
+</div>
+
+
+   
+{% endblock %}

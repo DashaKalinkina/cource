@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block tittle %} {% endblock %}
+
+{% block body %}
+<div class="form-container">
+    <h2>Запись на курс</h2>
+    <h3>{{ course.course_name }}</h3>  <!-- ← course_name -->
+    <p>{{ course.description }}</p>
+    
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            {{ form.course.label }}
+            {{ form.course(class="form-control") }}
+        </div>
+        
+        <div class="form-group">
+            {{ form.start_date.label }}
+            {{ form.start_date(class="form-control", type="date") }}
+        </div>
+        
+      
+        
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+</div>
+
+
+{% endblock %}
