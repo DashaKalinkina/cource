@@ -1,0 +1,7 @@
+python -m venv venv
+.venv/Scripts/Activate.ps1
+pip install flask
+pip inctall flask-login
+pip install flask-sqlalchemy
+
+pip freeze > requirements.txt.
