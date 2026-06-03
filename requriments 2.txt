@@ -1,0 +1,23 @@
+
+with app.app_context():
+ 
+    Course.query.delete()
+    
+   
+    courses = [
+        Course(course_name='Python для начинающих', description='Изучите Python с нуля',  price=15000),
+        Course(course_name='Веб-разработка Flask', description='Создание сайтов на Flask',  price=20000),
+        Course(course_name='JavaScript', description='Фронтенд разработка',  price=18000),
+    ]
+    
+    for course in courses:
+        db.session.add(course)
+    
+    db.session.commit()
+    print(f" Добавлено {len(courses)} курсов")
+
+
+
+with app.app_context():
+    db.create_all()
+    print("База данных и таблицы созданы!")
